@@ -10,6 +10,7 @@ MAG_NAMES_FASTA='/home/ctbrown/scratch3/sourmash-midgie-raker/outputs.ath/rename
 MAG_LIN_CSV='/home/ctbrown/scratch3/sourmash-midgie-raker/outputs.ath/rename/bin-sketches.lineages.csv'
 
 BW_ROCKSDB='/group/ctbrowngrp5/sra-metagenomes/20241128-k21-s1000'
+BW_SRA_METADATA='/group/ctbrowngrp5/sra-metagenomes/20241128-metadata.parquet'
 
 GRIST_RAND100='/home/ctbrown/scratch3/2025-grist-annie/outputs.rand100/'
 GRIST_HIGHCOV='/home/ctbrown/scratch3/2025-grist-annie/outputs.highcov-core/'

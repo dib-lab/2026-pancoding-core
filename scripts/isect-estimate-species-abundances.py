@@ -125,8 +125,27 @@ def main():
     p.add_argument('--output-abund-estimates', required=True)
     p.add_argument('--no-unmangle-names', action='store_true')
     p.add_argument('-k', '--ksize', type=int, default=21)
-    p.add_argument('--read-length', type=int, default=150) # @CTB
+    p.add_argument('--sra-metadata-parquet',
+                   help='get read lengths from avgspotlen in this file, if set')
+    p.add_argument('--default-read-length', type=int)
     args = p.parse_args()
+
+    sra_df = None
+    if args.sra_metadata_parquet:
+        sra_df = pl.read_parquet(args.sra_metadata_parquet)
+
+    def get_read_len(acc, *,
+                     sra_df=sra_df,
+                     default_read_len=args.default_read_length):
+        read_len = default_read_len
+        if sra_df is not None:
+            xx_df = sra_df.filter(pl.col('acc') == acc)['avgspotlen']
+            assert len(xx_df)
+            read_len = xx_df.item() / 2 # avgspotlen seems to be the sum of the read lengths
+        else:
+            assert 0
+
+        return read_len
 
     ksize = args.ksize
 
@@ -275,8 +294,9 @@ def main():
                                       abund=composite_abund_k,
                                       method='composite_k'))
 
+        read_len = get_read_len(metag)
         composite_abund = base_cov(composite_abund_k, ksize=ksize,
-                                   readlen=args.read_length)
+                                   readlen=read_len)
         species_abund_est.append(dict(species=species, metag=metag,
                                       abund=composite_abund,
                                       method='composite'))

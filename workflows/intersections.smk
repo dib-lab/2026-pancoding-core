@@ -1,6 +1,7 @@
 rule do_intersections:
     input:
         expand('outputs.isect/{s}.isect.abund.csv', s=CORE_NAMES),
+        expand('outputs.isect/titration/{m}.titrate.csv', m=RAND_METAG),
 
 rule intersection_explosion:
     input:
@@ -37,13 +38,27 @@ rule intersections_kmer_stats:
 
 rule intersection_do_fits_for_abund:
     input:
-        'outputs.isect/3216_isect.collect.d/{s}.collected.sig.zip'
+        sigs='outputs.isect/3216_isect.collect.d/{s}.collected.sig.zip',
+        srapq=BW_SRA_METADATA,
     output:
         abund='outputs.isect/{s}.isect.abund.csv',
         kmer='outputs.isect/{s}.kmer_stats.csv'
     shell: """
-        #scripts/fit-isect-abund-experimental.py {input:q} -o {output:q}
-        scripts/isect-estimate-species-abundances.py {input:q} \
+        scripts/isect-estimate-species-abundances.py {input.sigs:q} \
             --output-kmer-stats-csv {output.kmer:q} \
-            --output-abund-estimates {output.abund:q}
+            --output-abund-estimates {output.abund:q} \
+            --sra-metadata-parquet {input.srapq}
     """
+
+rule titrate_csv_rand:
+    input:
+        queries=expand('inputs.branchwater/queries/gtdb+mags.{s}.cds3.sig.zip',
+                       s=CORE_NAMES),
+        metag='../2025-grist-annie/outputs.rand100/trim/{m}.trim.fq.gz',
+    output:
+        'outputs.isect/titration/{m}.titrate.csv'
+    shell: """
+        scripts/titrate-cds3-fits.py {input.metag:q} --queries {input.queries:q} \
+           -o {output}
+    """
+    
