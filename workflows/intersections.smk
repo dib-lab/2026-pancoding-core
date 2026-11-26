@@ -2,6 +2,7 @@ rule do_intersections:
     input:
         expand('outputs.isect/{s}.isect.abund.csv', s=CORE_NAMES),
         expand('outputs.isect/titration/{m}.titrate.csv', m=RAND_METAG),
+        expand('outputs.isect/peaks/{s}.peaks.sig.zip', s=CORE_NAMES),
 
 rule intersection_explosion:
     input:
@@ -61,4 +62,16 @@ rule titrate_csv_rand:
         scripts/titrate-cds3-fits.py {input.metag:q} --queries {input.queries:q} \
            -o {output}
     """
+
+rule extract_isect_peaks:
+    input:
+        'outputs.isect/3216_isect.collect.d/{s}.collected.sig.zip',
+    output:
+        sigs='outputs.isect/peaks/{s}.peaks.sig.zip',
+        csv='outputs.isect/peaks/{s}.peaks.fit.csv',
+    shell: """
+        scripts/extract-gmm-peaks.py {input:q} -o {output.sigs:q} \
+            --output-csv {output.csv:q}
+    """
+        
     
