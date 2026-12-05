@@ -33,7 +33,7 @@ def main():
     p.add_argument('-k', '--ksize', type=int, default=21)
     p.add_argument('--sra-metadata-parquet',
                    help='get read lengths from avgspotlen in this file, if set')
-    p.add_argument('--default-read-length', type=int)
+    p.add_argument('--default-read-length', type=int, default=0)
     args = p.parse_args()
 
     # set up read length determination.
@@ -41,7 +41,7 @@ def main():
     if args.sra_metadata_parquet:
         sra_df = pl.read_parquet(args.sra_metadata_parquet)
     else:
-        assert 0
+        assert args.default_read_length > 0
         
     def get_read_len(acc, *,
                      sra_df=sra_df,
@@ -51,8 +51,6 @@ def main():
             xx_df = sra_df.filter(pl.col('acc') == acc)['avgspotlen']
             assert len(xx_df)
             read_len = xx_df.item() / 2 # avgspotlen seems to be the sum of the read lengths
-        else:
-            assert 0
 
         return read_len
 
