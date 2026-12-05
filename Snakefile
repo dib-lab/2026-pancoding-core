@@ -31,3 +31,10 @@ include: "workflows/mapping.smk"
 include: "workflows/PRJEB88111.nanopore.smk"
 include: "workflows/proportion.smk"
 include: "workflows/aus.smk"
+
+rule zip:
+    shell: """
+       rm -f big-outputs.zip
+       zip -r big-outputs.zip outputs.mapping/*.depth.csv \
+          outputs.branchwater/parquet/
+    """
