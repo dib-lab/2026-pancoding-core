@@ -4,3 +4,5 @@ outputs.*
 .snakemake
 .ipynb_checkpoints
 2025-workflow-genes
+__pycache__
+wort-703k.mf.csv

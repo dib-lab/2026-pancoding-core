@@ -31,6 +31,7 @@ include: "workflows/mapping.smk"
 include: "workflows/PRJEB88111.nanopore.smk"
 include: "workflows/proportion.smk"
 include: "workflows/aus.smk"
+include: "workflows/eggnog.smk"
 
 rule zip:
     shell: """
