@@ -1,0 +1,10 @@
+## Sat Dec  5 22:57:48 2026
+## emapper-2.1.13-e878c4c
+## /home/ctbrown/.conda/envs/eggnog/bin/emapper.py -i outputs.ccc/min10/s__Cryptobacteroides sp000432655.ccc95.fa --itype CDS --cpu 16 -o outputs.eggnog/s__Cryptobacteroides sp000432655
+##
+##/home/ctbrown/.conda/envs/eggnog/bin/diamond blastx -d '/group/datalabgrp/ctbrown/2026-eggnog-stuff/data/eggnog_proteins.dmnd' -q '/group/datalabgrp/ctbrown/2026-pancoding-core/outputs.ccc/min10/s__Cryptobacteroides sp000432655.ccc95.fa' --threads 16 -o '/group/datalabgrp/ctbrown/2026-pancoding-core/outputs.eggnog/s__Cryptobacteroides sp000432655.emapper.hits' --tmpdir '/group/datalabgrp/ctbrown/2026-pancoding-core/emappertmp_dmdn_sq_jqf7l' --sensitive --iterate -e 0.001 --top 3  --outfmt 6 qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore qcovhsp scovhsp
+#qseqid	sseqid	evalue	bitscore	qstart	qend	sstart	send	pident	qcov	scov
+AtH2023_SRR17241510_MAG40_12_36	742766.HMPREF9455_01550	1.64e-306	889.0	100	2469	590	1384	54.3	95.6	57.4
+## 1 queries scanned
+## Total time (seconds): 0.021304607391357422
+## Rate: 46.94 q/s

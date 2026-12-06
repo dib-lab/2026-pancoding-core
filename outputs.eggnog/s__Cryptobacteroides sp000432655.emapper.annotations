@@ -1,0 +1,9 @@
+## Sat Dec  5 22:57:48 2026
+## emapper-2.1.13-e878c4c
+## /home/ctbrown/.conda/envs/eggnog/bin/emapper.py -i outputs.ccc/min10/s__Cryptobacteroides sp000432655.ccc95.fa --itype CDS --cpu 16 -o outputs.eggnog/s__Cryptobacteroides sp000432655
+##
+#query	seed_ortholog	evalue	score	eggNOG_OGs	max_annot_lvl	COG_category	Description	Preferred_name	GOs	EC	KEGG_ko	KEGG_Pathway	KEGG_Module	KEGG_Reaction	KEGG_rclass	BRITE	KEGG_TC	CAZy	BiGG_Reaction	PFAMs
+AtH2023_SRR17241510_MAG40_12_36	742766.HMPREF9455_01550	1.64e-306	889.0	COG3507@1|root,COG3507@2|Bacteria,4NGA5@976|Bacteroidetes,2FMIM@200643|Bacteroidia,22X44@171551|Porphyromonadaceae	976|Bacteroidetes	G	Glycosyl hydrolases family 43	-	-	-	-	-	-	-	-	-	-	-	-	Glyco_hydro_43
+## 1 queries scanned
+## Total time (seconds): 0.6902115345001221
+## Rate: 1.45 q/s
